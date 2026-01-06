@@ -1,21 +1,21 @@
-# 🚢 Titanic – Prédiction de survie avec Machine Learning
+# 🚢 Titanic – Survival prediction with Machine Learning
 
-Ce projet a pour objectif de prédire la survie des passagers du Titanic à l’aide de différents modèles de Machine Learning.  
-Il s’agit d’un **classique du Machine Learning**, proposé sur [Kaggle](https://www.kaggle.com/competitions/titanic).
-
----
-
-## 🧠 Objectifs du projet
-
-- Explorer et nettoyer les données du Titanic (`train.csv`)
-- Préparer les variables pour l’apprentissage automatique
-- Entraîner plusieurs modèles (régression logistique, arbre de décision, random forest)
-- Comparer leurs performances et sélectionner le meilleur modèle
-- Évaluer le modèle final sur le jeu de test Kaggle
+This project aims to predict the survival of Titanic passengers using various Machine Learning models.  
+It is a **Machine Learning classic**, provided on [Kaggle](https://www.kaggle.com/competitions/titanic).
 
 ---
 
-## 📁 Structure du projet
+## Project objectives
+
+- Explore and clean the Titanic data (`train.csv`)
+- Prepare features for machine learning
+- Train several models (logistic regression, decision tree, random forest)
+- Compare their performance and select the best model
+- Evaluate the final model on the Kaggle test set
+
+---
+
+## Project structure
 
 ```
 titanic_project/
@@ -25,16 +25,16 @@ titanic_project/
 │   ├── test.csv
 │   └── gender_submission.csv
 │
-├── titanic_machine_learning.ipynb   # Notebook principal
+├── titanic_machine_learning.ipynb   # Main notebook
 └── README.md
 ```
 
 ---
 
-## ⚙️ Environnement
+## ⚙️ Environment
 
-**Langage principal :** Python 3  
-**Librairies utilisées :**
+**Main language:** Python 3  
+**Libraries used:**
 
 ```bash
 pandas
@@ -46,35 +46,35 @@ scikit-learn
 
 ---
 
-## 🚀 Étapes principales
+## Main steps
 
-### 1️⃣ Préparation des données
-- Suppression des colonnes inutiles (`Cabin`, `Name`, `Ticket`)
-- Imputation des valeurs manquantes :
-  - `Age` -> moyenne  
+### Data preparation
+- Removal of unnecessary columns (`Cabin`, `Name`, `Ticket`)
+- Imputation of missing values :
+  - `Age` -> mean  
   - `Embarked` -> mode  
-- Encodage des variables catégorielles :
+- Encoding categorical variables :
   - `Sex` : male -> 0, female -> 1  
-  - `Embarked` : encodage One-Hot
+  - `Embarked` : One-Hot encoding
 
-### 2️⃣ Séparation des données
-Découpage du dataset en :
-- 80 % pour l’entraînement  
-- 20 % pour le test  
+### Data splitting
+Split the dataset into:
+- 80% for training  
+- 20% for testing  
 
-### 3️⃣ Modélisation
-Trois modèles ont été testés :
+### Modeling
+Three models were tested:
 
-| Modèle | Accuracy | Commentaire |
-|--------|-----------|-------------|
-| Régression logistique | 0.78 | Bon modèle de base |
-| Arbre de décision | 0.77 | Capture les interactions mais un peu instable |
-| **Random Forest** | **0.83** | Meilleur compromis entre biais et variance |
+| Model | Accuracy | Comment |
+|-------|----------|---------|
+| Logistic Regression | 0.78 | Good baseline model |
+| Decision Tree | 0.77 | Captures interactions but somewhat unstable |
+| **Random Forest** | **0.83** | Best trade-off between bias and variance |
 
-### 4️⃣ Évaluation finale (Kaggle)
-Le modèle **Random Forest** a obtenu une **accuracy globale de 0.835** sur le jeu de test Kaggle.
+### Final evaluation
+The **Random Forest** model achieved an **overall accuracy of 0.835** on the Kaggle test set.
 
-#### Matrice de confusion
-- ✅ 231 passagers décédés correctement identifiés  
-- ✅ 118 survivants correctement prédits  
-- ⚠️ 69 erreurs (35 faux positifs, 34 faux négatifs)
+#### Confusion matrix
+- 231 deceased passengers correctly identified  
+- 118 survivors correctly predicted  
+- 69 errors (35 false positives, 34 false negatives)
